@@ -1,0 +1,78 @@
+.ker { height: 100%; }
+.ker-duel { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+
+.ker-lane { display: flex; flex-direction: column; gap: 0.6rem; min-height: 0; min-width: 0; height: 100%; }
+.ker-lane.duel {
+  padding: 0.55rem; border-radius: 1.1rem; border: 2.5px solid var(--team);
+  background: color-mix(in srgb, var(--team) 6%, #ffffff);
+}
+.ker-solo-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; }
+.ker-left, .ker-right { display: flex; flex-direction: column; gap: 0.7rem; min-height: 0; min-width: 0; }
+
+.ker-hud { display: flex; align-items: center; gap: 0.6rem; }
+.ker-pill { background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #334155; padding: 0.2rem 0.65rem; border-radius: 99px; font-size: 0.98rem; font-weight: 800; }
+.ker-combo { background: #ea580c; color: #fff; padding: 0.2rem 0.65rem; border-radius: 99px; font-size: 0.98rem; font-weight: 900; animation: pulse 0.8s infinite; }
+.ker-hint { min-height: 2.5rem; padding: 0.25rem 0.75rem; font-size: 0.95rem; }
+.ker-hint.on { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+/* --- peron & kereta --- */
+.ker-platform {
+  position: relative; background: linear-gradient(180deg, #dbeafe, #eff6ff); border: 2px solid #93c5fd;
+  border-radius: 0.95rem; padding: 0.45rem 1rem 0.7rem; overflow: hidden; flex-shrink: 0;
+}
+.ker-train {
+  display: inline-flex; align-items: center; gap: 0.25rem; font-size: 2rem;
+  transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ker-train.depart { transform: translateX(60rem); }
+.ker-car { font-size: 1.85rem; }
+.ker-dest {
+  margin-left: 0.6rem; background: #f59e0b; color: #ffffff; font-weight: 900; font-size: 0.95rem;
+  padding: 0.18rem 0.65rem; border-radius: 0.45rem; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
+}
+.ker-rails {
+  height: 0.35rem; margin-top: 0.25rem; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #64748b 0 12px, #cbd5e1 12px 22px);
+}
+
+/* --- penumpang --- */
+.ker-pax {
+  display: flex; gap: 0.9rem; align-items: center; background: #ffffff; border: 2px solid #cbd5e1;
+  border-radius: 1rem; padding: 0.75rem 1rem; flex-shrink: 0; box-shadow: 0 4px 0 #e2e8f0;
+}
+.ker-pax.happy { border-color: #22c55e; background: #dcfce7; }
+.ker-pax.angry { border-color: #ef4444; background: #fee2e2; }
+.ker-av { font-size: 3.5rem; line-height: 1; background: #f8fafc; border-radius: 0.85rem; padding: 0.35rem 0.5rem; border: 1.5px solid #e2e8f0; }
+.ker-bubble { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.ker-q-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.ker-tag { font-size: 0.84rem; font-weight: 800; padding: 0.15rem 0.6rem; border-radius: 99px; background: #dbeafe; color: #1e40af; }
+.ker-tag.apx { background: #f3e8ff; color: #6b21a8; }
+.ker-timer { font-weight: 900; font-size: 1.15rem; }
+.ker-q { font-size: 1.28rem; font-weight: 800; line-height: 1.3; color: #0f172a; }
+.ker-pat-bar { height: 0.55rem; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+.ker-pat-bar > div { height: 100%; transition: width 0.5s linear, background 0.3s; }
+
+/* --- tabel --- */
+.ker-sheet-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.ker-sheet-wrap .sheet { max-height: 100%; }
+.ker-lane.solo .ker-sheet-wrap .sheet { width: 100%; --cell-fs: 1.24rem; --cell-pad: 0.55rem 0.85rem; }
+.ker-tip {
+  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 0.8rem;
+  padding: 0.55rem 0.9rem; font-size: 0.98rem; color: #334155; font-weight: 700; flex-shrink: 0;
+}
+.ker-tip b, .ker-tip code { color: #b45309; }
+
+/* --- duel --- */
+.ker-lane.duel .team-head { font-size: 1.05rem; }
+.ker-lane.duel .ker-platform { padding: 0.25rem 0.7rem 0.45rem; }
+.ker-lane.duel .ker-train { font-size: 1.45rem; }
+.ker-lane.duel .ker-car { font-size: 1.35rem; }
+.ker-lane.duel .ker-pax { padding: 0.5rem 0.7rem; gap: 0.6rem; }
+.ker-lane.duel .ker-av { font-size: 2.6rem; }
+.ker-lane.duel .ker-q { font-size: 1.05rem; }
+
+@media (max-width: 900px) {
+  .ker, .ker-lane, .ker-solo-body { height: auto; }
+  .ker-duel, .ker-solo-body { grid-template-columns: 1fr; }
+  .ker-sheet-wrap .sheet { max-height: none; }
+}

@@ -1,0 +1,68 @@
+.rek { height: 100%; }
+.rek-duel { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+
+.rek-board { display: flex; flex-direction: column; gap: 0.65rem; min-height: 0; min-width: 0; height: 100%; }
+.rek-board.duel {
+  padding: 0.55rem; border-radius: 1.1rem; border: 2.5px solid var(--team);
+  background: color-mix(in srgb, var(--team) 6%, #ffffff);
+}
+.rek-solo-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; }
+.rek-left, .rek-right { display: flex; flex-direction: column; gap: 0.65rem; min-height: 0; min-width: 0; }
+
+.rek-hud { display: flex; align-items: center; gap: 0.6rem; }
+.rek-pill { background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #334155; padding: 0.2rem 0.7rem; border-radius: 99px; font-size: 0.96rem; font-weight: 800; }
+
+.rek-dots { display: flex; gap: 0.45rem; justify-content: center; flex-shrink: 0; }
+.rek-dot {
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 900; background: #ffffff; border: 2px solid #cbd5e1; color: #475569;
+}
+.rek-dot.cur { border-color: #f59e0b; background: #fef3c7; color: #b45309; animation: pulse 1s infinite; }
+.rek-dot.ok { background: #16a34a; border-color: #15803d; color: #ffffff; }
+
+.rek-sheet-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.rek-sheet-wrap .sheet { max-height: 100%; }
+.rek-board.solo .rek-sheet-wrap .sheet { width: 100%; --cell-fs: 1.24rem; --cell-pad: 0.55rem 0.85rem; }
+
+.rek-legend { display: flex; gap: 0.55rem; justify-content: center; flex-wrap: wrap; font-size: 0.88rem; flex-shrink: 0; }
+.rek-lg { padding: 0.2rem 0.6rem; border-radius: 0.45rem; color: #0f172a; font-weight: 800; border: 1px solid #cbd5e1; }
+.rek-lg.range { background: #ecfdf5; border: 2px dashed #16a34a; }
+.rek-lg.mark { background: #f3e8ff; border: 2px solid #a855f7; color: #581c87; }
+.rek-lg.rule { background: #fef3c7; color: #78350f; border-color: #f59e0b; }
+
+.rek-card {
+  background: #fff7ed;
+  border: 2px solid #fb923c; border-left: 7px solid #ea580c; border-radius: 1rem; padding: 0.8rem 1.05rem;
+  box-shadow: 0 4px 0 #fed7aa; flex-shrink: 0;
+}
+.rek-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; font-weight: 800; color: #c2410c; }
+.rek-badge { padding: 0.2rem 0.65rem; border-radius: 99px; font-size: 0.86rem; font-weight: 900; }
+.rek-badge.sif { background: #ea580c; color: #fff; }
+.rek-badge.sifs { background: #db2777; color: #fff; }
+.rek-q { font-size: 1.25rem; font-weight: 800; line-height: 1.35; color: #0f172a; }
+.rek-tip { margin-top: 0.3rem; font-size: 0.96rem; color: #334155; font-weight: 700; }
+
+.rek-logs {
+  flex: 1; min-height: 0; overflow: auto; background: #ffffff; border: 2px solid #e2e8f0;
+  border-radius: 0.95rem; padding: 0.6rem 0.9rem;
+}
+.rek-logs h3 { margin: 0 0 0.4rem; font-size: 1.08rem; color: #0f172a; }
+.rek-log {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.38rem 0.65rem; margin-bottom: 0.35rem;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.55rem; font-weight: 700;
+}
+.rek-log-fn { background: #c2410c; color: #fff; padding: 0.1rem 0.5rem; border-radius: 0.35rem; font-family: Consolas, monospace; font-size: 0.86rem; }
+.rek-log-val { flex: 1; color: #9a3412; font-weight: 800; }
+.rek-log-pts { color: #16a34a; font-weight: 900; }
+
+.rek-board.duel .team-head { font-size: 1.05rem; }
+.rek-board.duel .rek-card { padding: 0.55rem 0.8rem; }
+.rek-board.duel .rek-q { font-size: 1.05rem; }
+.rek-board.duel .rek-tip { font-size: 0.84rem; }
+.rek-board.duel .rek-dot { width: 1.9rem; height: 1.9rem; }
+
+@media (max-width: 900px) {
+  .rek, .rek-board, .rek-solo-body { height: auto; }
+  .rek-duel, .rek-solo-body { grid-template-columns: 1fr; }
+  .rek-sheet-wrap .sheet { max-height: none; }
+}

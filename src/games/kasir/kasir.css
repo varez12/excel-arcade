@@ -1,0 +1,107 @@
+.kas { height: 100%; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.kas-hud-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.kas-pill { background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #334155; padding: 0.2rem 0.65rem; border-radius: 99px; font-size: 0.96rem; font-weight: 800; }
+.kas-hint { min-height: 2.5rem; padding: 0.25rem 0.75rem; font-size: 0.95rem; }
+.kas-hint.on { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+.kas-body {
+  flex: 1; min-height: 0; display: grid; grid-template-columns: 1.32fr 1fr; gap: 0.8rem;
+}
+.kas-left, .kas-right {
+  display: flex; flex-direction: column; gap: 0.42rem; min-width: 0; min-height: 0;
+}
+
+.kas-sheet-wrap {
+  flex: 1; min-height: 0; display: flex; align-items: flex-start; justify-content: center; overflow: auto;
+}
+.kas-sheet-wrap .sheet { max-height: 100%; width: 100%; }
+.kas-sheet-wrap .sheet-sm { --cell-fs: 0.84rem; --cell-pad: 0.24rem 0.38rem; }
+
+/* --- Daftar Hadiah --- */
+.kas-prizes {
+  background: #f5f3ff;
+  border: 2px solid #c4b5fd; border-radius: 0.9rem; padding: 0.55rem 0.85rem;
+  display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; flex-shrink: 0;
+  box-shadow: 0 3px 0 #ddd6fe;
+}
+.kas-prizes-title { font-weight: 900; font-size: 0.96rem; color: #6d28d9; margin-right: 0.25rem; }
+.kas-prize-chip {
+  background: #ffffff; border: 1.5px solid #c4b5fd; border-radius: 0.55rem;
+  padding: 0.22rem 0.65rem; font-weight: 800; font-size: 0.94rem; color: #1e293b;
+}
+.kas-prize-chip b { color: #7c3aed; margin-right: 0.25rem; }
+
+/* --- Pelanggan & Step --- */
+.kas-cust {
+  display: flex; gap: 0.75rem; align-items: center;
+  background: #ffffff; border: 2px solid var(--team); border-radius: 0.95rem;
+  padding: 0.45rem 0.85rem; flex-shrink: 0; box-shadow: 0 3px 0 #e2e8f0;
+}
+.kas-av {
+  font-size: 2.75rem; line-height: 1; background: #f1f5f9; border-radius: 0.85rem;
+  padding: 0.3rem 0.45rem; border: 1.5px solid #cbd5e1;
+}
+.kas-cust-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.kas-cust-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.kas-cust-name { font-size: 1.25rem; font-weight: 900; color: #0f172a; }
+.kas-cust-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.kas-badge {
+  background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 0.5rem;
+  padding: 0.14rem 0.55rem; font-size: 0.9rem; font-weight: 800; color: #1e293b;
+}
+.kas-badge.code { background: #dcfce7; border-color: #4ade80; color: #166534; font-family: Consolas, monospace; }
+.kas-badge.tier { background: #fef3c7; border-color: #fbbf24; color: #92400e; }
+.kas-badge.qty { background: #dbeafe; border-color: #60a5fa; color: #1e40af; }
+.kas-badge.undian { background: #f3e8ff; border-color: #c084fc; color: #6b21a8; }
+
+.kas-steps {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; flex-shrink: 0;
+}
+.kas-step {
+  background: #ffffff; border: 2px solid #cbd5e1; border-radius: 0.7rem;
+  padding: 0.38rem 0.5rem; text-align: center; font-weight: 800; font-size: 0.95rem; color: #64748b;
+}
+.kas-step.cur { border-color: #f59e0b; color: #92400e; background: #fef3c7; }
+.kas-step.ok { border-color: #22c55e; background: #dcfce7; color: #166534; }
+
+.kas-task-prompt {
+  background: #fffbeb; border: 2px solid #fcd34d; border-left: 7px solid #f59e0b; border-radius: 0.8rem;
+  padding: 0.5rem 0.85rem; font-size: 1.1rem; font-weight: 800; color: #1e293b; line-height: 1.3; flex-shrink: 0;
+}
+
+.kas-work { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.4rem; }
+
+/* --- Struk Belanja --- */
+.kas-printer-slot {
+  height: 0.85rem; width: 88%; margin: 0 auto; border-radius: 99px;
+  background: #334155; border: 2px solid #475569; box-shadow: inset 0 4px 8px #0f172a;
+}
+.kas-receipt {
+  width: 86%; margin: -0.25rem auto 0; background: #fffdf6; color: #1f2937;
+  border-radius: 0 0 0.8rem 0.8rem; padding: 1rem 1.3rem;
+  font-family: Consolas, 'Courier New', monospace;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14); border: 2px solid #cbd5e1; border-top: 0;
+  transform-origin: top center;
+}
+.kas-rec-head { text-align: center; border-bottom: 2px dashed #9ca3af; padding-bottom: 0.5rem; margin-bottom: 0.6rem; }
+.kas-rec-head h3 { margin: 0; font-size: 1.3rem; color: #111; }
+.kas-rec-head small { color: #6b7280; font-size: 0.88rem; }
+.kas-rec-row { display: flex; justify-content: space-between; font-size: 1.05rem; padding: 0.22rem 0; }
+.kas-rec-row.disc { color: #dc2626; font-weight: 700; }
+.kas-rec-total {
+  margin-top: 0.45rem; padding-top: 0.45rem; border-top: 2px dashed #9ca3af;
+  display: flex; justify-content: space-between; font-size: 1.35rem; font-weight: 900; color: #15803d;
+}
+.kas-rec-prize {
+  margin-top: 0.55rem; background: #f3e8ff; border: 2px dashed #a855f7; border-radius: 0.5rem;
+  padding: 0.4rem 0.7rem; text-align: center; font-weight: 800; color: #581c87; font-size: 1.05rem;
+}
+.kas-next-btn { width: 86%; margin: 0.75rem auto 0; display: block; }
+
+@media (max-width: 900px) {
+  .kas, .kas-body { height: auto; }
+  .kas-body { grid-template-columns: 1fr; }
+  .kas-steps { grid-template-columns: repeat(2, 1fr); }
+  .kas-sheet-wrap .sheet { max-height: none; }
+}

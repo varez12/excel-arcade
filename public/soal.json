@@ -1,0 +1,73 @@
+{
+  "_README": "File soal tambahan opsional dari guru untuk Excel Quiz Battle. Letakkan di public/soal.json. Setiap item di array 'questions' memakai format: question (teks pertanyaan), formula (opsional, teks rumus yang ditampilkan), table (array 2D baris x kolom untuk ditampilkan di Sheet, boleh [] jika tidak pakai tabel), options (wajib 4 pilihan jawaban), answerIndex (indeks jawaban benar 0-3), explanation (penjelasan setelah jawaban dibuka), fn (opsional, label fungsi), highlight (opsional, {r, c} koordinat sel 0-based yang disorot saat pembahasan).",
+  "questions": [
+    {
+      "fn": "VLOOKUP",
+      "question": "Perhatikan tabel stok kantin! Apa hasil rumus berikut?",
+      "formula": "=VLOOKUP(\"K-02\", A2:C5, 3, FALSE)",
+      "table": [
+        ["Kode", "Menu", "Harga"],
+        ["K-03", "Nasi Goreng", 15000],
+        ["K-01", "Mie Ayam", 12000],
+        ["K-02", "Soto Ayam", 14000],
+        ["K-04", "Bakso", 13000]
+      ],
+      "options": ["14000", "Soto Ayam", "12000", "#N/A"],
+      "answerIndex": 0,
+      "highlight": { "r": 3, "c": 2 },
+      "explanation": "VLOOKUP mencari \"K-02\" di kolom pertama (Kode) baris ke-4, lalu mengambil kolom ke-3 (Harga) yaitu 14000."
+    },
+    {
+      "fn": "SUMIFS",
+      "question": "Berapakah total penjualan Snack yang dibayar dengan QRIS berdasarkan rumus ini?",
+      "formula": "=SUMIFS(C2:C5, A2:A5, \"Snack\", B2:B5, \"QRIS\")",
+      "table": [
+        ["Kategori", "Bayar", "Total"],
+        ["Snack", "QRIS", 15000],
+        ["Minuman", "QRIS", 10000],
+        ["Snack", "Tunai", 20000],
+        ["Snack", "QRIS", 25000]
+      ],
+      "options": ["40000", "60000", "50000", "25000"],
+      "answerIndex": 0,
+      "highlight": { "r": 4, "c": 2 },
+      "explanation": "SUMIFS meletakkan sum_range (C2:C5) di awal, lalu menjumlahkan baris ke-2 (15000) dan ke-5 (25000) yang berkategori Snack dan QRIS → 40000."
+    },
+    {
+      "fn": "COUNT",
+      "question": "Apa hasil dari rumus =COUNT(C2:C5) pada daftar nilai kelas berikut?",
+      "formula": "=COUNT(C2:C5)",
+      "table": [
+        ["Siswa", "Kelas", "Nilai"],
+        ["Andi", "8A", 85],
+        ["Budi", "8A", "Izin"],
+        ["Citra", "8B", 92],
+        ["Dewi", "8B", ""]
+      ],
+      "options": ["2", "4", "3", "1"],
+      "answerIndex": 0,
+      "highlight": { "r": 1, "c": 2 },
+      "explanation": "Fungsi COUNT hanya menghitung sel berisi ANGKA (85 dan 92 = 2 sel). Kata \"Izin\" dan sel kosong tidak dihitung."
+    },
+    {
+      "fn": "ERROR",
+      "question": "Mengapa rumus =VLOOKUP(Apel, A2:C5, 2, FALSE) menghasilkan error #NAME? di Excel?",
+      "table": [
+        ["Buah", "Stok", "Harga"],
+        ["Mangga", 20, 15000],
+        ["Apel", 35, 18000],
+        ["Jeruk", 28, 12000],
+        ["Melon", 12, 22000]
+      ],
+      "options": [
+        "Teks Apel tidak diapit tanda kutip \"Apel\"",
+        "Kolom ke-2 tidak ada di tabel",
+        "Data buah tidak urut abjad A-Z",
+        "Harusnya memakai TRUE bukan FALSE"
+      ],
+      "answerIndex": 0,
+      "highlight": { "r": 2, "c": 0 },
+      "explanation": "Dalam Excel, nilai teks di dalam rumus wajib diapit tanda kutip ganda (\"Apel\"). Tanpa kutip, Excel menganggap Apel sebagai nama range/fungsi yang tidak dikenal (#NAME?)."
+    }
+  ]
+}

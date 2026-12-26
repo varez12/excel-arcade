@@ -1,0 +1,68 @@
+.sen { height: 100%; }
+.sen-duel { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+
+.sen-board { display: flex; flex-direction: column; gap: 0.65rem; min-height: 0; min-width: 0; height: 100%; }
+.sen-board.duel {
+  padding: 0.55rem; border-radius: 1.1rem; border: 2.5px solid var(--team);
+  background: color-mix(in srgb, var(--team) 6%, #ffffff);
+}
+.sen-solo-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.24fr 1fr; gap: 1rem; }
+.sen-left, .sen-right { display: flex; flex-direction: column; gap: 0.65rem; min-height: 0; min-width: 0; }
+
+.sen-hud { display: flex; align-items: center; gap: 0.6rem; }
+.sen-pill { background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #334155; padding: 0.2rem 0.7rem; border-radius: 99px; font-size: 0.96rem; font-weight: 800; }
+
+.sen-dots { display: flex; gap: 0.45rem; justify-content: center; flex-shrink: 0; }
+.sen-dot {
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 900; background: #ffffff; border: 2px solid #cbd5e1; color: #475569;
+}
+.sen-dot.cur { border-color: #f59e0b; background: #fef3c7; color: #b45309; animation: pulse 1s infinite; }
+.sen-dot.ok { background: #16a34a; border-color: #15803d; color: #ffffff; }
+
+.sen-sheet-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sen-sheet-wrap .sheet { max-height: 100%; }
+.sen-board.solo .sen-sheet-wrap .sheet { width: 100%; --cell-fs: 1.16rem; --cell-pad: 0.48rem 0.75rem; }
+
+.sen-legend { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; font-size: 0.9rem; flex-shrink: 0; }
+.sen-lg { padding: 0.2rem 0.6rem; border-radius: 0.45rem; color: #0f172a; font-weight: 800; border: 1px solid #cbd5e1; }
+.sen-lg.range { background: #ecfdf5; border: 2px dashed #16a34a; }
+.sen-lg.mark { background: #f3e8ff; border: 2px solid #a855f7; color: #581c87; }
+.sen-lg.trap { background: #fef3c7; border: 1.5px solid #f59e0b; color: #78350f; }
+
+.sen-card {
+  background: #f0fdfa;
+  border: 2px solid #14b8a6; border-left: 7px solid #0d9488; border-radius: 1rem; padding: 0.8rem 1.05rem;
+  box-shadow: 0 4px 0 #99f6e4; flex-shrink: 0;
+}
+.sen-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; font-weight: 800; color: #0f766e; }
+.sen-badge { padding: 0.2rem 0.65rem; border-radius: 99px; font-size: 0.86rem; font-weight: 900; }
+.sen-badge.cnt { background: #0284c7; color: #fff; }
+.sen-badge.cifs { background: #7c3aed; color: #fff; }
+.sen-q { font-size: 1.25rem; font-weight: 800; line-height: 1.35; color: #0f172a; }
+.sen-tip { margin-top: 0.3rem; font-size: 0.96rem; color: #334155; font-weight: 700; }
+
+.sen-logs {
+  flex: 1; min-height: 0; overflow: auto; background: #ffffff; border: 2px solid #e2e8f0;
+  border-radius: 0.95rem; padding: 0.6rem 0.9rem;
+}
+.sen-logs h3 { margin: 0 0 0.4rem; font-size: 1.08rem; color: #0f172a; }
+.sen-log {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.38rem 0.65rem; margin-bottom: 0.35rem;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.55rem; font-weight: 700;
+}
+.sen-log-fn { background: #0d9488; color: #fff; padding: 0.1rem 0.5rem; border-radius: 0.35rem; font-family: Consolas, monospace; font-size: 0.86rem; }
+.sen-log-val { flex: 1; color: #0f172a; }
+.sen-log-pts { color: #16a34a; font-weight: 900; }
+
+.sen-board.duel .team-head { font-size: 1.05rem; }
+.sen-board.duel .sen-card { padding: 0.55rem 0.8rem; }
+.sen-board.duel .sen-q { font-size: 1.05rem; }
+.sen-board.duel .sen-tip { font-size: 0.84rem; }
+.sen-board.duel .sen-dot { width: 1.9rem; height: 1.9rem; }
+
+@media (max-width: 900px) {
+  .sen, .sen-board, .sen-solo-body { height: auto; }
+  .sen-duel, .sen-solo-body { grid-template-columns: 1fr; }
+  .sen-sheet-wrap .sheet { max-height: none; }
+}

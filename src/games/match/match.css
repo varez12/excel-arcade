@@ -1,0 +1,325 @@
+.mh-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mh-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.mh-timer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 0.45rem 0.9rem;
+}
+
+.mh-timer.urgent {
+  border-color: #ef4444;
+  background: #fee2e2;
+  animation: pulse 0.7s infinite;
+}
+
+.mh-time-num {
+  font-size: 1.7rem;
+  font-weight: 900;
+  min-width: 5.5rem;
+  color: var(--accent);
+}
+
+.mh-timer.urgent .mh-time-num {
+  color: #dc2626;
+}
+
+.mh-bar {
+  flex: 1;
+  height: 1rem;
+  background: #e2e8f0;
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+}
+
+.mh-bar > div {
+  height: 100%;
+  background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e);
+  transition: width 0.25s linear;
+}
+
+.mh-main {
+  flex: 1;
+  min-height: 0;
+}
+
+.mh-duel-grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.mh-board {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: var(--panel);
+  border: 3px solid var(--team);
+  border-radius: 1.1rem;
+  padding: 0.75rem;
+}
+
+.mh-board.solo {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  grid-template-rows: auto 1fr;
+  gap: 0.9rem;
+  border-width: 2px;
+}
+
+.mh-board.solo .mh-head-row {
+  grid-column: 1 / -1;
+}
+
+.mh-left-col,
+.mh-right-col {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mh-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mh-combo {
+  padding: 0.2rem 0.7rem;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #f97316, #ec4899);
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.05rem;
+  box-shadow: 0 3px 12px #ec489966;
+}
+
+.mh-formula-box {
+  background: #fff;
+  color: #111827;
+  border-radius: 0.85rem;
+  border: 3px solid var(--team);
+  padding: 0.55rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  box-shadow: 0 6px 20px #0005;
+}
+
+.mh-fx {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: #107c41;
+  background: #dcfce7;
+  padding: 0.2rem 0.65rem;
+  border-radius: 0.55rem;
+}
+
+.mh-formula-code {
+  font-family: Consolas, 'Courier New', monospace;
+  font-weight: 900;
+  font-size: 1.45rem;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.mh-board.duel .mh-formula-code {
+  font-size: 1.15rem;
+}
+
+.mh-hint-pill {
+  margin-left: auto;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  border-radius: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mh-sheet-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 0.9rem;
+  padding: 0.65rem;
+  border: 2px solid #cbd5e1;
+}
+.mh-solo-grid .mh-sheet-wrap .sheet {
+  min-width: min(100%, 30rem);
+  --cell-fs: 1.32rem;
+  --cell-pad: 0.55rem 1.05rem;
+}
+
+.mh-arena {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: radial-gradient(circle at 50% 25%, #eff6ff 0%, #dbeafe 85%);
+  border: 2px solid #93c5fd;
+  border-radius: 1rem;
+  padding: 0.8rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  place-items: center;
+  gap: 0.5rem;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.mh-board.duel {
+  gap: 0.45rem;
+  padding: 0.55rem;
+}
+
+.mh-board.duel .mh-arena {
+  flex: 0 0 11.4rem;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  padding: 0.45rem;
+}
+
+.mh-bubble {
+  width: 5.4rem;
+  height: 5.4rem;
+  border-radius: 50%;
+  border: 3px solid #ffffff88;
+  color: #fff;
+  font-size: 2.2rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  box-shadow: inset 0 -0.45rem 0 #0004, inset 0 0.35rem 0 #fff5, 0 10px 22px #0007;
+  transition: transform 0.1s, opacity 0.2s, box-shadow 0.2s;
+}
+
+.mh-board.duel .mh-bubble {
+  width: 4.3rem;
+  height: 4.3rem;
+  font-size: 1.8rem;
+}
+
+.mh-bubble::before {
+  content: '';
+  position: absolute;
+  top: 14%;
+  left: 20%;
+  width: 28%;
+  height: 16%;
+  background: #ffffff66;
+  border-radius: 50%;
+  transform: rotate(-28deg);
+  pointer-events: none;
+}
+
+.mh-bubble:active {
+  transform: scale(0.9);
+}
+
+.mh-bubble.is-locked {
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.mh-bubble.is-correct {
+  opacity: 1 !important;
+  border-color: #4ade80;
+  box-shadow: 0 0 0 5px #22c55e88, 0 0 30px #22c55e;
+  transform: scale(1.14);
+}
+
+.mh-bubble.is-wrong {
+  opacity: 1 !important;
+  border-color: #fca5a5;
+  box-shadow: 0 0 0 4px #ef444488;
+  animation: shake 0.4s;
+}
+
+.mh-fb {
+  min-height: 4.5rem;
+  border-radius: 0.85rem;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--line);
+  background: var(--panel2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mh-board.duel .mh-fb {
+  min-height: 4rem;
+  padding: 0.45rem 0.7rem;
+}
+
+.mh-fb.ok {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #14532d;
+}
+
+.mh-fb.err {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #7f1d1d;
+}
+
+.mh-fb-title {
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+.mh-fb-msg {
+  font-size: 1rem;
+  opacity: 0.95;
+}
+
+.mh-board.duel .mh-fb-title {
+  font-size: 1.05rem;
+}
+
+.mh-board.duel .mh-fb-msg {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .mh-wrap, .mh-duel-grid, .mh-board, .mh-board.solo { height: auto; }
+  .mh-duel-grid { grid-template-columns: 1fr; }
+  .mh-board.solo { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .mh-arena { min-height: 14.5rem; }
+  .mh-bubble { width: 4.1rem; height: 4.1rem; font-size: 1.7rem; }
+}

@@ -1,0 +1,136 @@
+.puz { height: 100%; }
+.puz-duel { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+
+.puz-board {
+  display: flex; flex-direction: column; gap: 0.6rem;
+  min-width: 0; min-height: 0; height: 100%;
+}
+.puz-board.duel {
+  padding: 0.55rem; border-radius: 1.1rem; border: 2.5px solid var(--team);
+  background: color-mix(in srgb, var(--team) 6%, #ffffff);
+  overflow: hidden;
+}
+
+.puz-solo-body {
+  flex: 1; min-height: 0; display: grid; grid-template-columns: 1.05fr 1.1fr; gap: 1rem;
+}
+.puz-left, .puz-right {
+  display: flex; flex-direction: column; gap: 0.65rem; min-width: 0; min-height: 0;
+}
+
+.puz-hud { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.puz-pill {
+  background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #334155;
+  padding: 0.2rem 0.65rem; border-radius: 99px; font-size: 0.96rem; font-weight: 800;
+}
+.puz-hint-btn { min-height: 2.5rem; padding: 0.25rem 0.75rem; font-size: 0.95rem; }
+.puz-hint-btn.on { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+.puz-dots { display: flex; gap: 0.4rem; justify-content: center; flex-wrap: wrap; }
+.puz-dot {
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 900; font-size: 0.95rem; background: #ffffff; border: 2px solid #cbd5e1; color: #475569;
+}
+.puz-dot.cur { border-color: #f59e0b; background: #fef3c7; color: #b45309; animation: pulse 1s infinite; }
+.puz-dot.ok { background: #16a34a; border-color: #15803d; color: #fff; }
+.puz-board.duel .puz-dot { width: 1.85rem; height: 1.85rem; font-size: 0.85rem; }
+
+.puz-sheet-wrap {
+  flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.puz-sheet-wrap .sheet { max-height: 100%; }
+.puz-board.solo .puz-sheet-wrap .sheet { width: 100%; --cell-fs: 1.18rem; --cell-pad: 0.48rem 0.7rem; }
+
+.puz-legend { display: flex; gap: 0.55rem; justify-content: center; font-size: 0.9rem; flex-shrink: 0; flex-wrap: wrap; }
+.puz-legend .lg { padding: 0.2rem 0.6rem; border-radius: 0.45rem; color: #0f172a; font-weight: 800; border: 1px solid #cbd5e1; }
+.puz-lg-range { background: #ecfdf5; border: 2px dashed #16a34a; }
+.puz-lg-key { background: #fff; box-shadow: inset 0 0 0 3px #f59e0b; }
+.puz-lg-row { background: #fef3c7; }
+.puz-lg-col { background: #dbeafe; }
+
+/* --- Kartu Target --- */
+.puz-target {
+  background: #eff6ff;
+  border: 2px solid #60a5fa; border-left: 7px solid #2563eb; border-radius: 1rem; padding: 0.75rem 1rem;
+  box-shadow: 0 4px 0 #bfdbfe; flex-shrink: 0;
+}
+.puz-target-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;
+}
+.puz-target-tag {
+  font-size: 0.9rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em;
+  color: #1d4ed8;
+}
+.puz-target-tip {
+  background: #fef3c7; color: #92400e; border: 1.5px solid #fbbf24;
+  padding: 0.12rem 0.65rem; border-radius: 99px; font-size: 0.88rem; font-weight: 800;
+}
+.puz-target-text { font-size: 1.28rem; font-weight: 900; line-height: 1.28; color: #0f172a; }
+.puz-target-sub { font-size: 0.96rem; color: #334155; font-weight: 700; margin-top: 0.25rem; }
+
+/* --- Pemilih Fungsi --- */
+.puz-fn-box {
+  background: #ffffff; border: 2px solid #e2e8f0; border-radius: 1rem;
+  padding: 0.65rem 0.8rem; flex-shrink: 0; box-shadow: 0 4px 0 #e2e8f0;
+}
+.puz-fn-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 0.45rem; font-size: 0.96rem; font-weight: 800; color: #334155;
+}
+.puz-fn-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.42rem; }
+.puz-fn-btn {
+  border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 0.75rem;
+  padding: 0.35rem 0.25rem; min-height: 2.85rem; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.06rem;
+  font-weight: 900; box-shadow: 0 3px 0 #cbd5e1;
+  transition: transform 0.08s, border-color 0.15s, background 0.15s;
+}
+.puz-fn-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+.puz-fn-btn .fn-name { font-family: Consolas, monospace; font-size: 1.08rem; color: #0f766e; }
+.puz-fn-btn small { font-size: 0.85rem; font-weight: 700; color: #475569; }
+.puz-fn-btn.on {
+  border-color: #2563eb; background: #dbeafe; box-shadow: 0 3px 0 #2563eb;
+}
+.puz-fn-btn.on .fn-name { color: #1e40af; }
+
+.puz-pick-prompt {
+  flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+  border: 2px dashed #cbd5e1; border-radius: 1rem; padding: 1rem 1.4rem;
+  background: #ffffff; color: #475569; font-size: 1.15rem; font-weight: 700; line-height: 1.5;
+}
+.puz-pick-prompt b { color: #0f766e; }
+
+.puz-builder-wrap { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+
+.puz-log {
+  background: #ffffff; border: 2px solid #e2e8f0; border-radius: 0.9rem;
+  padding: 0.55rem 0.8rem; max-height: 8.5rem; overflow-y: auto; flex-shrink: 0;
+}
+.puz-log h4 { margin: 0 0 0.35rem; font-size: 1.02rem; color: #334155; }
+.puz-log-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+  font-size: 0.96rem; padding: 0.22rem 0; border-bottom: 1px dashed #e2e8f0; color: #1e293b;
+}
+.puz-log-item code { color: #0f766e; font-family: Consolas, monospace; font-size: 0.92rem; font-weight: 800; }
+.puz-log-item b { color: #16a34a; white-space: nowrap; }
+
+/* --- Duel kompak --- */
+.puz-board.duel { gap: 0.38rem; padding: 0.45rem; }
+.puz-board.duel .team-head { font-size: 1rem; padding: 0.32rem 0.65rem; }
+.puz-board.duel .puz-target { padding: 0.4rem 0.65rem; }
+.puz-board.duel .puz-target-text { font-size: 1rem; }
+.puz-board.duel .puz-target-sub { display: none; }
+.puz-board.duel .puz-fn-box { padding: 0.35rem 0.48rem; }
+.puz-board.duel .puz-fn-head { font-size: 0.86rem; margin-bottom: 0.25rem; }
+.puz-board.duel .puz-fn-btn { min-height: 2.2rem; padding: 0.2rem 0.18rem; }
+.puz-board.duel .puz-fn-btn .fn-name { font-size: 0.88rem; }
+.puz-board.duel .puz-fn-btn small { font-size: 0.72rem; }
+.puz-board.duel .puz-sheet-wrap { flex: 0 1 auto; max-height: 29%; overflow: auto; }
+.puz-board.duel .puz-sheet-wrap .sheet { --cell-fs: 0.92rem; --cell-pad: 0.22rem 0.5rem; }
+
+@media (max-width: 900px) {
+  .puz, .puz-board, .puz-solo-body { height: auto; }
+  .puz-duel, .puz-solo-body { grid-template-columns: 1fr; }
+  .puz-fn-grid { grid-template-columns: repeat(3, 1fr); }
+  .puz-sheet-wrap .sheet { max-height: none; }
+}

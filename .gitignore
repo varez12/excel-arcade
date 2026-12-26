@@ -1,0 +1,19 @@
+# Dependensi & hasil build
+node_modules/
+dist/
+dist-ssr/
+
+# File lokal & sistem
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
